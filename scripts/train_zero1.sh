@@ -12,10 +12,15 @@ shift
 
 EXTRA_ARGS=("$@")
 NUM_MACHINES="${NNODES:-1}"
+NUM_PROCESSES="$((NPROC_PER_NODE * NUM_MACHINES))"
 MACHINE_RANK="${NODE_RANK:-0}"
 MAIN_PROCESS_IP="${MASTER_ADDR:-127.0.0.1}"
 MAIN_PROCESS_PORT="${MASTER_PORT:-29500}"
 DEEPSPEED_HOSTFILE="${DEEPSPEED_HOSTFILE:-${DS_HOSTFILE:-${HOSTFILE:-}}}"
+ACCELERATE_ARGS=()
+if [[ -n "${DEEPSPEED_HOSTFILE}" ]]; then
+  ACCELERATE_ARGS+=(--deepspeed_hostfile "${DEEPSPEED_HOSTFILE}")
+fi
 
 DEFAULT_CONFIG="pretrain"
 CONFIG_NAME=""
@@ -92,7 +97,7 @@ HYDRA_FULL_ERROR=1 accelerate launch \
   --machine_rank "${MACHINE_RANK}" \
   --main_process_ip "${MAIN_PROCESS_IP}" \
   --main_process_port "${MAIN_PROCESS_PORT}" \
-  "${ACCELERATE_ARGS[@]}" \
+  ${ACCELERATE_ARGS[@]+"${ACCELERATE_ARGS[@]}"} \
   scripts/train.py --config-name "${CONFIG_NAME}" \
   "wandb.name=${CONFIG_BASENAME}" \
   "${EXTRA_ARGS[@]}"

@@ -41,7 +41,7 @@ This repository contains:
 - focused implementation-contract and distributed tests.
 
 Pretraining and posttraining use the same native `.pt` checkpoint contract.
-Force/tactile, real-robot, and laboratory assets described in the paper are not
+Force, real-robot, and laboratory assets described in the paper are not
 included here.
 
 
@@ -272,7 +272,7 @@ Best Clean2Random recipe:
 ```bash
 export W0_ROBOTWIN_DATA=data/robotwin
 export W0_ROBOTWIN_STATS=assets/robotwin/normalization.json
-export W0_ROBOTWIN_CHECKPOINT=checkpoints/robotwin-clean.pt
+export W0_BASE_CHECKPOINT=checkpoints/base.pt
 export W0_WAN_MODEL_DIR=assets/wan22
 export W0_DINO_WEIGHTS=assets/dinov3-vitb16-pretrain-lvd1689m
 
@@ -280,7 +280,9 @@ bash scripts/train_zero1.sh 8 \
   --config-name posttrain_robotwin
 ```
 
-The config already uses offset 0. Other offsets can be studied with explicit
+Training starts from the released base checkpoint, which already carries the
+one-domain `robotwin_wam/aloha` bank. `robotwin-clean.pt` is the finished model
+and is intended for evaluation. The config already uses offset 0. Other offsets can be studied with explicit
 Hydra overrides.
 
 ### LIBERO posttraining
@@ -328,6 +330,9 @@ fixed control clock used by the posttraining reader. See
 
 Full jointly uses clean and randomized demonstrations. Clean2Random trains only
 on clean demonstrations and evaluates transfer to unseen randomized scenes.
+Full uses 100 rollouts per task and split with the official controller.
+Clean2Random uses 15 rollouts per task and split with the 25 Hz fixed-period
+controller.
 These paper-reported numbers are not rerun as part of code-release validation.
 
 <a id="libero-evaluation"></a>

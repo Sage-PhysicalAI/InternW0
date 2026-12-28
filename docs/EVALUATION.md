@@ -21,6 +21,10 @@ instead of relying on an unrelated controller integration schedule.
 By default it resolves the released posttraining recipe from `eval_robotwin`;
 set `EVALUATION.training_config` only when you need a run-specific resolved YAML.
 
+The paper's Clean2Random result uses 15 rollouts per task and split over 50 tasks, a
+25 Hz fixed-period controller, 10 inference steps, and one video plan per four action
+chunks. The Full result uses 100 rollouts per task and split with the official controller.
+
 ## LIBERO
 
 The LIBERO runner starts two processes:
@@ -47,6 +51,10 @@ LIBERO_PATH=external/LIBERO \
 SUITE=libero_goal TASK_ID=0 NUM_TRIALS=50 \
 bash scripts/run_libero_eval.sh
 ```
+
+The protocol uses 50 trials on each of the 40 tasks, environment seed 42, 30 settling
+steps, and step limits of 400 for Spatial, Object, and Goal and 700 for Long
+(`libero_10`). The video plan is regenerated for every action chunk.
 
 The default evaluation executes a complete 16-action chunk unless
 `EXECUTE_N_ACTIONS` is explicitly overridden. Changing this value changes the

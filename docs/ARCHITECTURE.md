@@ -137,7 +137,7 @@ latent frames      = H / (r * f) + 1
 action_offset + action_horizon <= H
 ```
 
-默认 H=64、r=8、f=4，对应 9 张 RGB、3 个 latent frame。对于 `[384,320]` 图像，每个 latent frame 有 120 个 patch token，完整视频计划共 360 tokens。四个动作 chunk 均能读取完整有效计划。
+已发布权重使用 H=96、r=8、f=4，对应 13 张 RGB、4 个 latent frame。对于 `[384,320]` 图像，每个 latent frame 有 120 个 patch token，完整视频计划共 480 tokens。示例预训练配置使用 H=64，对应 9 张 RGB、3 个 latent frame、360 tokens。四个动作 chunk 均能读取完整有效计划。
 
 Action RoPE 使用真实动作时间。Offset=15 时，四个 chunk 起点为 `[15,31,47,63]`。Cache slot 只表示存储位置，部分执行后可以复用 slot，但必须更新动作位置。启用 history 或显式视频位置时，视频位置使用 sampled-frame 单位，与无 history 的默认 latent-frame 编号区分。
 
@@ -145,7 +145,7 @@ Action RoPE 使用真实动作时间。Offset=15 时，四个 chunk 起点为 `[
 
 ## 5. DINO 观测与 OVCR
 
-当前 chunk 起点 RGB 从 `[-1,1]` 转为 DINO 所需的 ImageNet 标准化输入。默认冻结的 DINOv3 ViT-S/16 在 `[384,320]` 分辨率下输出 480 个 384 维 patch features，不使用 CLS token，也不做 feature L2 normalization。
+当前 chunk 起点 RGB 从 `[-1,1]` 转为 DINO 所需的 ImageNet 标准化输入。默认冻结的 DINOv3 ViT-B/16 在 `[384,320]` 分辨率下输出 480 个 768 维 patch features，不使用 CLS token，也不做 feature L2 normalization。
 
 训练中的每个 chunk 使用自身起点观测；推理使用最新观测。视频 latent 和生成仍由 Wan VAE 处理。DINO 权重按本地文件严格加载，模型身份与预处理配置参与 checkpoint 兼容检查。
 
@@ -159,13 +159,15 @@ K_chunk = K_base + sigmoid(gate) * delta_K
 V_chunk = V_base + sigmoid(gate) * delta_V
 ```
 
-每个 chunk 都从同一份基础计划 K/V 出发，更新不累积回基础计划。32 个 query 用于路由，输出仍保留完整的 360 个视频 token。Delta 输出层零初始化，因此最初一步中部分观测上游参数的梯度可能为零；随着 delta 分支更新，观测路径参与学习。
+每个 chunk 都从同一份基础计划 K/V 出发，更新不累积回基础计划。32 个 query 用于路由，输出仍保留完整的视频 token。Delta 输出层零初始化，因此最初一步中部分观测上游参数的梯度可能为零；随着 delta 分支更新，观测路径参与学习。
 
 ## 6. 数据读取与归一化
 
 多域 reader 使用用户选择的原生关节动作，加上夹爪／手部关节，读取记录的 `action(t)` command。Registry 明确记录有序 action/proprio 字段，避免用错误的 `robot_type` 标签或字段名称猜测动作含义。
 
 不同数据集中的相同本体仍按数据集分域。
+
+本节描述示例预训练配置。已发布权重的预训练采用 15 fps 时间约定和按域平方根加权采样，见 [PRETRAINING.md](PRETRAINING.md)。
 
 原生动作和 proprio 线性重采样至 50 Hz；视频按 PTS 选择最近源帧并校验时间。三相机画布上方 2/3 为主视角，下方为左右腕部视角，缺失槽填黑。默认样本形状为：
 
@@ -209,9 +211,9 @@ and are loaded directly.
 
 ## 9. 训练配置与执行入口
 
-主配置为 [pretrain.yaml](../configs/pretrain.yaml)：
+示例预训练配置为 [pretrain.yaml](../configs/pretrain.yaml)。它与已发布权重的预训练设置不同，后者的视频计划为 96 / 8，action offset 为 0～15，VideoDiT 从 Wan2.2-TI2V-5B 权重初始化：
 
-| 设置 | 当前默认值 |
+| 设置 | 示例配置取值 |
 | --- | --- |
 | future training mode | IDM |
 | action horizon / chunk size | 64 / 16 |
@@ -259,6 +261,6 @@ PYTHONPATH=src accelerate launch \
 | [RobotWin adapter](../experiments/robotwin/w0_policy/deploy_policy.py) | RoboTwin 固定时钟与训练统计／动作契约适配 |
 | [LIBERO adapter](../experiments/libero/w0_policy/deploy_policy.py) | LIBERO EEF10 观测、动作和 session 适配 |
 
-当前 release 回归覆盖 prompt packing、domain bank、IDM、checkpoint 行为、RoboTwin/LIBERO 数据契约和分布式恢复。另完成 8 卡 BF16 DDP 与 ZeRO-2 的 prompt／bank 同步检查，以及真实 8.143B target checkpoint 的完整加载和一step 视频／动作前向 smoke。
+当前 release 回归覆盖 prompt packing、domain bank、IDM、checkpoint 行为、RoboTwin/LIBERO 数据契约和分布式恢复。另完成 8 卡 BF16 DDP 与 ZeRO-2 的 prompt／bank 同步检查，以及真实 target checkpoint 的完整加载和一step 视频／动作前向 smoke。
 
 这些结果验证实现的连通性、契约和短步训练能力。完整预训练收敛、跨域迁移收益与 RoboTwin/LIBERO 闭环成功率仍需对应实验。

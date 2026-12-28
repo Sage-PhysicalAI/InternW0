@@ -7,7 +7,8 @@ defaults:
 
 posttrain_required: true
 posttrain_stats: ${oc.env:W0_ROBOTWIN_STATS,assets/robotwin/normalization.json}
-init_checkpoint: ${oc.env:W0_ROBOTWIN_CHECKPOINT,checkpoints/robotwin-clean.pt}
+# Released base weights, which already carry the one-domain robotwin_wam/aloha bank.
+init_checkpoint: ${oc.env:W0_BASE_CHECKPOINT,checkpoints/base.pt}
 resume: null
 seed: 42
 model:

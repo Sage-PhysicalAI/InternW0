@@ -35,14 +35,15 @@ at step 0. `resume` restores a complete compatible training state, including
 model weights, optimizer, scheduler, progress, and distributed state where
 available. The two modes are mutually exclusive.
 
-Posttraining uses the released target-specific `.pt` checkpoint:
+Posttraining starts from pretrained weights with a one-domain target bank:
 
 ```text
-W0_ROBOTWIN_CHECKPOINT=checkpoints/robotwin-clean.pt
+W0_BASE_CHECKPOINT=checkpoints/base.pt
 W0_LIBERO_INIT_CHECKPOINT=checkpoints/libero-init.pt
 ```
 
-For LIBERO, this is the pretrained model with a one-domain LIBERO bank, not the
+For RoboTwin, the released base checkpoint already carries the
+`robotwin_wam/aloha` bank. For LIBERO, this is the pretrained model with a one-domain LIBERO bank, not the
 released LIBERO checkpoint, which is intended for evaluation.
 
 Checkpoints produced by this repository are also native `.pt` files and can be

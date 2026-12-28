@@ -91,8 +91,8 @@ fi
   --suite "$SUITE" \
   --task-id "$TASK_ID" \
   --num-trials "$NUM_TRIALS" \
-  --seed 7 \
-  --settle-steps 10 \
+  --seed 42 \
+  --settle-steps 30 \
   --binarize-gripper \
   --max-steps "$MAX_STEPS" \
   --port "$PORT" \

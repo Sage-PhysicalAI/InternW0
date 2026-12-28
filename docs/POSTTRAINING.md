@@ -77,12 +77,13 @@ python scripts/prepare_libero_posttrain.py \
 RoboTwin Clean2Random:
 
 ```bash
-export W0_ROBOTWIN_CHECKPOINT=checkpoints/robotwin-clean.pt
+export W0_BASE_CHECKPOINT=checkpoints/base.pt
 bash scripts/train_zero1.sh 8 \
   --config-name posttrain_robotwin
 ```
 
-The default RoboTwin config already uses `model.max_action_offset=0`.
+Training starts from the released base checkpoint, not from the finished
+`robotwin-clean.pt`. The default RoboTwin config already uses `model.max_action_offset=0`.
 
 LIBERO:
 
