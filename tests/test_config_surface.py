@@ -61,15 +61,17 @@ def test_robotwin_config_matches_best_clean2random_recipe():
     assert cfg.data.train.color_jitter.enabled is True
 
 
-def test_libero_config_matches_best_goal_long_random_frame_recipe():
+def test_libero_config_matches_single_stage_four_suite_recipe():
     with initialize_config_dir(config_dir=str(ROOT / "configs"), version_base="1.3"):
         cfg = compose(config_name="posttrain_libero")
     assert cfg.batch_size == 48
     assert cfg.learning_rate == 5.0e-5
-    assert cfg.num_epochs == 10
+    assert cfg.num_epochs == 50
     assert cfg.model.max_action_offset == 15
     assert cfg.data.train.epoch_sampling == "random_frame"
-    assert list(cfg.data.train.include_suites) == ["libero_goal", "libero_10"]
+    assert list(cfg.data.train.include_suites) == [
+        "libero_spatial", "libero_object", "libero_goal", "libero_10"
+    ]
     assert cfg.data.train.samples_per_epoch == 100000
 
 
@@ -82,7 +84,12 @@ def test_evaluation_defaults_match_released_protocols():
     assert robotwin.EVALUATION.control_mode == "fixed_period"
     assert robotwin.EVALUATION.eval_num_episodes == 15
     assert libero.EVALUATION.task_suite_name == "libero_goal"
-    assert list(libero.MULTIRUN.task_suite_names) == ["libero_goal", "libero_10"]
+    assert list(libero.MULTIRUN.task_suite_names) == [
+        "libero_spatial", "libero_object", "libero_goal", "libero_10"
+    ]
+    assert dict(libero.EVALUATION.max_steps_by_suite) == {
+        "libero_spatial": 400, "libero_object": 400, "libero_goal": 400, "libero_10": 700
+    }
 
 
 def test_robotwin_text_precompute_reads_episode_tasks(tmp_path):

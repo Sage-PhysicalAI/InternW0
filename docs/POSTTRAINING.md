@@ -86,8 +86,13 @@ The default RoboTwin config already uses `model.max_action_offset=0`.
 
 LIBERO:
 
+The recipe trains jointly on LIBERO-Spatial, Object, Goal, and Long in a single
+stage of 50 epochs. `W0_LIBERO_INIT_CHECKPOINT` must point to the pretrained
+InternW0 weights with a one-domain `libero/franka` action bank. The multi-domain base
+checkpoint cannot be loaded into this one-domain model without that conversion.
+
 ```bash
-export W0_LIBERO_CHECKPOINT=checkpoints/libero.pt
+export W0_LIBERO_INIT_CHECKPOINT=checkpoints/libero-init.pt
 bash scripts/train_zero1.sh 8 \
   --config-name posttrain_libero
 ```

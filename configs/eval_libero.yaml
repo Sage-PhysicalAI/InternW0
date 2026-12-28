@@ -19,9 +19,9 @@ EVALUATION:
   camera_width: 256
   image_transform: rotate_180
   max_steps_by_suite:
-    libero_spatial: 600
-    libero_object: 600
-    libero_goal: 600
+    libero_spatial: 400
+    libero_object: 400
+    libero_goal: 400
     libero_10: 700
   output_dir: ${oc.env:W0_OUTPUT_DIR,outputs}/libero/evaluation/${now:%Y-%m-%d}_${now:%H-%M-%S}
   action_horizon: 64
@@ -32,5 +32,5 @@ EVALUATION:
   device: cuda
 
 MULTIRUN:
-  task_suite_names: [libero_goal, libero_10]
+  task_suite_names: [libero_spatial, libero_object, libero_goal, libero_10]
   num_gpus: 8

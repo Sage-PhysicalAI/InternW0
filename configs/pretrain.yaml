@@ -1,4 +1,8 @@
 # @package _global_
+# Example multi-domain pretraining config (11 domains from InternData-A1 and RoboMIND2).
+# This is NOT the configuration used for the released InternW0 checkpoint, which was
+# pretrained on 24 domains with square-root domain sampling and a 15 fps time convention
+# (see Section 3 of the paper).
 defaults:
   - train
   - override /data: pretrain

@@ -282,10 +282,15 @@ Hydra overrides.
 
 ### LIBERO posttraining
 
+The recipe trains jointly on LIBERO-Spatial, Object, Goal, and Long in a single
+stage of 50 epochs. `W0_LIBERO_INIT_CHECKPOINT` must point to the pretrained
+InternW0 weights with a one-domain `libero/franka` action bank. The multi-domain base
+checkpoint cannot be loaded into this one-domain model without that conversion.
+
 ```bash
 export W0_LIBERO_DATA=data/libero
 export W0_LIBERO_STATS=assets/libero/normalization.json
-export W0_LIBERO_CHECKPOINT=checkpoints/libero.pt
+export W0_LIBERO_INIT_CHECKPOINT=checkpoints/libero-init.pt
 export W0_LIBERO_TEXT_CACHE=assets/libero/text_embeds_cache
 export W0_WAN_MODEL_DIR=assets/wan22
 export W0_DINO_WEIGHTS=assets/dinov3-vitb16-pretrain-lvd1689m
