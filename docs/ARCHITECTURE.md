@@ -121,7 +121,7 @@ Prompt 参与 Q/K/V 投影、自注意力、cross-attention、FFN 和残差计�
 
 ### 3.3 不同维数的混合训练
 
-当前 registry 包含 InternData-A1 的 4 个域和 RoboMIND2 的 7 个域，共 11 域。原生 action/proprio 维数为 7～26，具体字段见 [域注册表](../configs/data/domain_banks/internw0_domains.json)。
+已发布权重的预训练使用 23 个机器人域和 1 个无动作的 EgoLab 域，见 [PRETRAINING.md](PRETRAINING.md)。仓库中的 registry 是可运行的示例，包含 InternData-A1 的 4 个域，原生 action/proprio 维数为 8～16，具体字段见 [域注册表](../configs/data/domain_banks/internw0_domains.json)。
 
 各域先按自身统计归一化，再右侧补零到最大维数。Encoder 入口屏蔽无效维度，decoder 的无效输出与推理动作 padding 置零。动作 loss 先按该样本的有效动作维数平均，再结合有效时间步和 scheduler weighting 计算。
 
@@ -165,13 +165,13 @@ V_chunk = V_base + sigmoid(gate) * delta_V
 
 多域 reader 使用用户选择的原生关节动作，加上夹爪／手部关节，读取记录的 `action(t)` command。Registry 明确记录有序 action/proprio 字段，避免用错误的 `robot_type` 标签或字段名称猜测动作含义。
 
-天工 xsens 数据中的 12 维手指字段与 14 维关节动作拼成 26 维。InternData 与 RoboMIND 的相同本体仍按不同数据集分域，franka 的 1rgb/3rgb 采集构型也分别注册。
+不同数据集中的相同本体仍按数据集分域。
 
 原生动作和 proprio 线性重采样至 50 Hz；视频按 PTS 选择最近源帧并校验时间。三相机画布上方 2/3 为主视角，下方为左右腕部视角，缺失槽填黑。默认样本形状为：
 
 ```text
-action:  [64,26]
-proprio: [65,26]
+action:  [64,16]
+proprio: [65,16]
 video:   [3,9,384,320]
 context: [128,4096]
 domain_id: scalar integer
