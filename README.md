@@ -4,7 +4,7 @@
 
 ### A Foundational Physical World Model for Efficient Real-World Interactions
 
-[![Project Page](https://img.shields.io/badge/Project-Page-2f80ed.svg)](https://internrobotics.github.io/internw0)
+[![Project Page](https://img.shields.io/badge/Project-Page-2f80ed.svg)](https://sage-physicalai.github.io/internw0/)
 [![arXiv](https://img.shields.io/badge/arXiv-2609.27656-b31b1b.svg)](https://arxiv.org/abs/2609.27656)
 [![Python](https://img.shields.io/badge/Python-3.10-3776ab.svg)](#environment)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.7.1-ee4c2c.svg)](#environment)
