@@ -72,10 +72,10 @@ hidden_dim = 1024
 8 × 1024 = 8192 个 prompt 参数
 ```
 
-如果是 11 个 domain：
+论文的 23 个机器人 domain：
 
 ```text
-11 × 8192 = 90,112 个 prompt 参数
+23 × 8192 = 188,416 个 prompt 参数
 ```
 
 初始化方式是：
@@ -281,12 +281,11 @@ dataset / embodiment
 ```text
 InternData-A1/franka
 InternData-A1/genie1
-RoboMIND2/franka_1rgb
-RoboMIND2/tienkung_xsens_1rgb
-...
+InternData-A1/lift2
+InternData-A1/split_aloha
 ```
 
-当前 registry 中有 11 个 domain。
+仓库中的示例 registry 有 4 个 domain；已发布权重使用的 23 个机器人域和 EgoLab 域见 `docs/PRETRAINING.md`。
 
 `domain_id` 是 registry 顺序下的整数 ID。为了避免“同一个数字在不同 registry 版本里含义不同”，w0 保存并校验：
 

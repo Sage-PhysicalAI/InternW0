@@ -222,12 +222,15 @@ The reference registry is:
 configs/data/domain_banks/internw0_domains.json
 ```
 
-It preserves domain identity, source ordering, native fields, and camera slots.
+It is a runnable example with four InternData-A1 embodiments. The released checkpoint was
+pretrained on 23 robot domains plus the action-free EgoLab domain, listed in
+[docs/PRETRAINING.md](docs/PRETRAINING.md). The registry preserves domain identity, source
+ordering, native fields, and camera slots.
 For a local copy of the source datasets, regenerate it:
 
 ```bash
 python scripts/build_action_domain_registry.py \
-  --roots external/InternData-A1 external/RoboMIND2 \
+  --roots external/InternData-A1 \
   --output configs/data/domain_banks/internw0_domains.json
 ```
 
@@ -259,7 +262,7 @@ bash scripts/train_zero2.sh 8 \
   output_dir=outputs/pretrain
 ```
 
-The task uses K=8 prompts, 11 reference domains, DINOv3 B/16 observations, IDM
+The task uses K=8 prompts, 4 example InternData-A1 domains, DINOv3 B/16 observations, IDM
 training, H=64, C=16, and no action history.
 
 ### RoboTwin posttraining

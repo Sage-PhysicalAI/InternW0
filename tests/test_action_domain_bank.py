@@ -85,11 +85,10 @@ class ActionDomainBankTests(unittest.TestCase):
     def test_registry_and_hydra_task(self):
         root = Path(__file__).resolve().parents[1]
         registry = read_registry(root / "configs/data/domain_banks/internw0_domains.json")
-        self.assertEqual(len(registry["domain_configs"]), 11)
-        self.assertEqual(len(registry["sources"]), 1982)
-        xsens = next(d for d in registry["domain_configs"] if d["embodiment"] == "tienkung_xsens_1rgb")
-        self.assertEqual(xsens["action_dim"], 26)
-        self.assertEqual(xsens["action_fields"][-1]["dim"], 12)
+        self.assertEqual(len(registry["domain_configs"]), 4)
+        self.assertEqual(len(registry["sources"]), 1462)
+        self.assertEqual({d["dataset"] for d in registry["domain_configs"]}, {"InternData-A1"})
+        self.assertEqual(max(d["action_dim"] for d in registry["domain_configs"]), 16)
         with initialize_config_dir(version_base="1.3", config_dir=str(root / "configs")):
             cfg = compose(config_name="pretrain")
             resolved = OmegaConf.to_container(cfg, resolve=True)

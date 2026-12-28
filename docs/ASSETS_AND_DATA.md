@@ -87,16 +87,17 @@ The reference registry is:
 configs/data/domain_banks/internw0_domains.json
 ```
 
-It preserves the 11 `dataset/embodiment` entries and source ordering used to
-define domain IDs. Source roots are represented as portable paths under
-`external/InternData-A1` and `external/RoboMIND2`. They are intentionally not
-machine-specific absolute paths.
+It is an example with 4 InternData-A1 `dataset/embodiment` entries, whose source
+ordering defines the domain IDs. Source roots are represented as portable paths
+under `external/InternData-A1`. They are intentionally not machine-specific absolute
+paths. The 24 domains used for the released checkpoint are listed in
+[PRETRAINING.md](PRETRAINING.md).
 
 For a new copy of the source datasets, regenerate the registry:
 
 ```bash
 python scripts/build_action_domain_registry.py \
-  --roots external/InternData-A1 external/RoboMIND2 \
+  --roots external/InternData-A1 \
   --output configs/data/domain_banks/internw0_domains.json
 ```
 

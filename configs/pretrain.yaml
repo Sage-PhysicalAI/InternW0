@@ -1,8 +1,9 @@
 # @package _global_
-# Example multi-domain pretraining config (11 domains from InternData-A1 and RoboMIND2).
+# Example multi-domain pretraining config (4 InternData-A1 domains).
 # This is NOT the configuration used for the released InternW0 checkpoint, which was
-# pretrained on 24 domains with square-root domain sampling and a 15 fps time convention
-# (see Section 3 of the paper).
+# pretrained on 24 domains (23 robot domains and EgoLab) with square-root domain
+# sampling and a 15 fps time convention
+# (see docs/PRETRAINING.md and Section 3 of the paper).
 defaults:
   - train
   - override /data: pretrain
@@ -15,7 +16,7 @@ model:
   action_horizon: 64
   action_chunk_size: 16
   action_dit_config:
-    action_dim: 26
+    action_dim: 16
     num_soft_prompts: 8
     soft_prompt_domains: []
     soft_prompt_init_std: 0.02
