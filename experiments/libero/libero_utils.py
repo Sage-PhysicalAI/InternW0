@@ -56,9 +56,9 @@ DATE_TIME = time.strftime("%Y_%m_%d-%H_%M_%S")
 LIBERO_ENV_RESOLUTION = 256
 DUMMY_ACTION = [0, 0, 0, 0, 0, 0, -1]
 MAX_STEPS = {
-    "libero_spatial": 600,
-    "libero_object": 600,
-    "libero_goal": 600,
+    "libero_spatial": 400,
+    "libero_object": 400,
+    "libero_goal": 400,
     "libero_10": 700,
 }
 

@@ -13,7 +13,7 @@ train:
   video_plan_horizon: ${model.video_plan_horizon}
   action_video_freq_ratio: ${model.video_action_stride}
   text_embedding_cache_dir: ${oc.env:W0_LIBERO_TEXT_CACHE,assets/libero/text_embeds_cache}
-  include_suites: [libero_goal, libero_10]
+  include_suites: [libero_spatial, libero_object, libero_goal, libero_10]
   color_jitter:
     enabled: false
     brightness: 0.2

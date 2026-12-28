@@ -13,10 +13,10 @@ NUM_TRIALS=${NUM_TRIALS:-50}
 EXECUTE_N_ACTIONS=${EXECUTE_N_ACTIONS:-16}
 if [[ -z "${MAX_STEPS:-}" ]]; then
   case "$SUITE" in
-    libero_spatial) MAX_STEPS=220 ;;
-    libero_object) MAX_STEPS=280 ;;
-    libero_goal) MAX_STEPS=300 ;;
-    libero_10) MAX_STEPS=520 ;;
+    libero_spatial) MAX_STEPS=400 ;;
+    libero_object) MAX_STEPS=400 ;;
+    libero_goal) MAX_STEPS=400 ;;
+    libero_10) MAX_STEPS=700 ;;
     *) echo "Unknown LIBERO suite: $SUITE" >&2; exit 2 ;;
   esac
 fi

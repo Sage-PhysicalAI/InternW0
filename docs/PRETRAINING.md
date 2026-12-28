@@ -1,5 +1,10 @@
 # Multi-domain pretraining
 
+> **Note.** The registry and config below are an example built from InternData-A1 and
+> RoboMIND2 (11 domains). They do not reproduce the pretraining of the released InternW0
+> checkpoint, which used 24 domains, square-root domain sampling and a 15 fps time
+> convention (Section 3 of the paper). RoboMIND was not part of that corpus.
+
 Multi-domain pretraining trains one shared world/action model while routing each
 sample through domain-specific action interfaces:
 

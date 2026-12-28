@@ -41,7 +41,8 @@ Hydra override.
 | `W0_OUTPUT_DIR` | Root for training outputs | `outputs` |
 | `W0_BASE_CHECKPOINT` | Released base `.pt` checkpoint | `checkpoints/base.pt` |
 | `W0_ROBOTWIN_CHECKPOINT` | Released RoboTwin-clean `.pt` checkpoint | `checkpoints/robotwin-clean.pt` |
-| `W0_LIBERO_CHECKPOINT` | Released LIBERO `.pt` checkpoint | `checkpoints/libero.pt` |
+| `W0_LIBERO_CHECKPOINT` | Released LIBERO `.pt` checkpoint (evaluation) | `checkpoints/libero.pt` |
+| `W0_LIBERO_INIT_CHECKPOINT` | Pretrained weights with a one-domain LIBERO bank (posttraining) | `checkpoints/libero-init.pt` |
 | `W0_ROBOTWIN_DATA` | RoboTwin dataset root | `data/robotwin` |
 | `W0_ROBOTWIN_STATS` | RoboTwin normalization file | `assets/robotwin/normalization.json` |
 | `W0_LIBERO_DATA` | LIBERO dataset root | `data/libero` |

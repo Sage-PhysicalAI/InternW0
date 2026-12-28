@@ -39,8 +39,11 @@ Posttraining uses the released target-specific `.pt` checkpoint:
 
 ```text
 W0_ROBOTWIN_CHECKPOINT=checkpoints/robotwin-clean.pt
-W0_LIBERO_CHECKPOINT=checkpoints/libero.pt
+W0_LIBERO_INIT_CHECKPOINT=checkpoints/libero-init.pt
 ```
+
+For LIBERO, this is the pretrained model with a one-domain LIBERO bank, not the
+released LIBERO checkpoint, which is intended for evaluation.
 
 Checkpoints produced by this repository are also native `.pt` files and can be
 used directly for later inference or compatible resumed training.
